@@ -1,9 +1,16 @@
+# Pinned: fastcore 2.0.0 (released 2026-07-09) moved ghapi network ops to async,
+# making OpFunc.__call__ a coroutine. exporter.py calls the API synchronously and
+# passes the result to json.dumps(), so an unpinned build now fails with
+# "TypeError: Object of type coroutine is not JSON serializable". The image is
+# rebuilt on every run, so it pulled 2.0.0 as soon as it shipped. Pin to the last
+# known-good pre-2.0 releases. Revert once exporter.py supports the async API.
 opentelemetry.api
 opentelemetry.sdk>=1.27.0
 opentelemetry.exporter.otlp.proto.grpc
 opentelemetry.exporter.otlp.proto.http
 opentelemetry.instrumentation.logging
 pyrfc3339
-ghapi
+ghapi==1.0.16
+fastcore==1.14.5
 requests
 python-dateutil
